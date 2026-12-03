@@ -1,0 +1,29 @@
+---
+title: "Connect wallet"
+description: "There is no Connect button in the header — click your avatar to connect a wallet and open your profile."
+---
+
+# Connect wallet
+
+DOKKA has no Connect button in the header. **Click the avatar** in the corner of the site:
+
+- With no wallet connected, clicking the avatar opens the wallet picker. Choose a wallet — DOKKA never sees your keys; every signature happens inside your own wallet.
+- Once connected, clicking the avatar opens your [profile](/token-profile).
+
+<Note>
+  Use a normal wallet (EOA) to be safe. Smart-contract wallets receive their bridged ETH at an aliased address on GIWA.
+</Note>
+
+Your wallet must be on **GIWA Sepolia, chain ID 91342**.
+
+<Warning>
+  A fake "GIWA" network using chain ID 9134 has drained funds before. Always check the chain ID before signing — the real one is **91342**.
+</Warning>
+
+Connecting alone is not enough to trade. Launching, buying and selling all require a verified identity, completed once per wallet:
+
+1. [Issue a Dojang attestation](/dojang-identity)
+2. [Claim VerifiedToken](/verified-token)
+3. [Register your UP ID](/up-id)
+
+Step-by-step walkthrough: [the GIWA Playground guide](https://docs.giwa.io/giwa-chain/en/get-started/giwa-playground). Need testnet ETH for gas? The [official GIWA faucet](https://faucet.giwa.io) provides testnet funds.

@@ -1,0 +1,31 @@
+---
+title: "防机器人保护"
+description: "一人，一个 UP ID——外加发行后前 3 秒买入的狙击税。在 DOKKA，机器人和刷量交易从结构上变得困难。"
+---
+
+# 防机器人保护
+
+DOKKA 的保护是结构性的，而不是黑名单。它来自两个层面：
+
+## 一人，一个 UP ID
+
+在 DOKKA 上，发行、买入和卖出都需要同一个已验证的身份。GIWA 的身份体系确保一人对应一个 UP ID，从结构上让多钱包机器人和刷量交易变得困难。门槛由三层构成，均实时核验：[Dojang 证明](/zh/dojang-identity)、大于零的 [VerifiedToken](/zh/verified-token) 余额，以及已注册的 [UP ID](/zh/up-id)。只有当代币毕业进入公开池时，该代币的门槛才会取消。
+
+## 狙击税
+
+发行后前 3 秒内的买入会在交易手续费之外再收取狙击税：
+
+| 时刻 | 狙击税 |
+| --- | --- |
+| 第 0 秒 | 总成本补足至 99% |
+| 第 1 秒 | +6.18% |
+| 第 2 秒 | +0.19% |
+| 之后 | 0% |
+
+狙击税向接收代币的钱包收取；卖出永不征税。始终免税的有：发行钱包、代币的手续费接收地址，以及创建者在发行时指定的最多 32 个钱包。第 1–2 秒的部分叠加在 1% 交易手续费之上。
+
+## 安全提示
+
+DOKKA 运行在 GIWA Sepolia 测试网上，链 ID 为 **91342**。曾有使用链 ID 9134 的虚假 "GIWA" 网络盗取资金的事件，因此签名前务必核对链 ID。
+
+只信任 dokkapad.com 和以下官方 GIWA 页面的链接：[GIWA Playground 指南](https://docs.giwa.io/giwa-chain/en/get-started/giwa-playground)、[GIWA Sepolia 区块浏览器](https://sepolia-explorer.giwa.io)和 [GIWA 水龙头](https://faucet.giwa.io)。DOKKA 绝不会索要你的助记词或私钥——所有签名都在你自己的钱包内完成。

@@ -1,0 +1,26 @@
+---
+title: "Trading fees"
+description: "1% of every trade — 0.70% creator side / 0.30% protocol. Launch fee $1 in ETH. Optional creator tax 0–10%. No graduation fee."
+---
+
+# Trading fees
+
+| Fee | Amount |
+| --- | --- |
+| Launch fee | $1, paid in ETH at the factory's configured price |
+| Trade fee (curve and pool) | 1% of every trade — 0.70% creator side / 0.30% protocol |
+| Creator tax (optional) | 0–10%, chosen at launch, fixed forever, 100% to the creator side |
+| Graduation fee | None |
+| Snipe tax (buys, first 3 seconds) | Second 0: total cost topped up to 99% · Second 1: +6.18% · Second 2: +0.19% · then 0% (seconds 1–2 add to the 1% trade fee) |
+
+The snipe tax is charged on the wallet receiving the tokens; sells are never taxed. Always exempt: the launching wallet, the token's fee recipient, and up to 32 wallets the creator names at launch.
+
+## Where the creator side goes
+
+The creator side of fees routes one of three ways, picked at launch:
+
+1. **Fee recipient** — a single fee recipient wallet. The creator share of every trade fee plus the creator tax collects into one shared balance for that address across every token, claimable any time from the [profile](/token-profile).
+2. **Holder sharing** — pro-rata by balance × holding duration, permanent. Holders claim their dividends from their own profile.
+3. **Buyback and burn** — half the creator fee share buys the token back and burns it; in the launch form this mode is "Recipient + buyback and burn", and the rest goes to the recipient.
+
+The 30% protocol share of every trade is paid directly to the platform wallet at trade time; protocol revenue never passes through creator balances. The $1 launch fee is paid at launch.

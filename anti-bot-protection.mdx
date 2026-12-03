@@ -1,0 +1,31 @@
+---
+title: "Anti-bot protection"
+description: "One person, one UP ID — plus a snipe tax on buys in the first 3 seconds of a launch. Bots and wash trading are structurally hard on DOKKA."
+---
+
+# Anti-bot protection
+
+DOKKA's protection is structural, not a blocklist. It comes from two layers:
+
+## One person, one UP ID
+
+On DOKKA, launching, buying and selling all require the same verified identity. GIWA's identity stack makes one person equal one UP ID, which makes multi-wallet bots and wash trading structurally hard. The gate is three layers, checked live: a [Dojang attestation](/dojang-identity), a [VerifiedToken](/verified-token) balance above zero, and a registered [UP ID](/up-id). The gate lifts for a token only when that token graduates to its public pool.
+
+## The snipe tax
+
+Buys in the first 3 seconds of a launch pay a snipe tax on top of the trade:
+
+| Moment | Snipe tax |
+| --- | --- |
+| Second 0 | Total cost topped up to 99% |
+| Second 1 | +6.18% |
+| Second 2 | +0.19% |
+| After that | 0% |
+
+The snipe tax is charged on the wallet receiving the tokens; sells are never taxed. Always exempt: the launching wallet, the token's fee recipient, and up to 32 wallets the creator names at launch. Seconds 1–2 add to the 1% trade fee.
+
+## Stay safe
+
+DOKKA runs on GIWA Sepolia testnet, chain ID **91342**. A fake "GIWA" network using chain ID 9134 has drained funds before, so always check the chain ID before signing.
+
+Only trust links from dokkapad.com and these official GIWA pages: the [GIWA Playground guide](https://docs.giwa.io/giwa-chain/en/get-started/giwa-playground), the [GIWA Sepolia explorer](https://sepolia-explorer.giwa.io) and the [GIWA faucet](https://faucet.giwa.io). DOKKA never asks for your seed phrase or private key — every signature happens inside your own wallet.

@@ -1,0 +1,38 @@
+---
+title: "Launch a token"
+description: "Launch a token on the bonding curve: image, creator tax, one of three creator fee modes, and an optional dev buy in the same transaction."
+---
+
+# Launch a token
+
+Launching requires a [verified identity](/dojang-identity) and ETH on GIWA Sepolia for the launch fee and gas. If your ETH is still on Ethereum Sepolia, [bridge it over](/bridge) first.
+
+<Steps>
+  <Step title="Fill in the token">
+    - **Token name** and **ticker**
+    - **Token image** — required; it is stored on IPFS
+    - **Description**, plus optional X (Twitter), Telegram and Website links
+    - **Total supply** is fixed at 1,000,000,000
+  </Step>
+  <Step title="Set the creator tax (optional)">
+    0–10%, chosen at launch, fixed forever, 100% to the creator side.
+  </Step>
+  <Step title="Pick how the creator side of fees is routed">
+    One of three modes, picked at launch:
+
+    - **Fee recipient** — the creator share collects into one shared balance for a single wallet (the fee recipient, which defaults to your wallet) and can be claimed any time.
+    - **Holder sharing** — the entire creator side is shared with holders, pro-rata by balance and holding time. Permanent, cannot be undone.
+    - **Recipient + buyback and burn** — half of the creator fee share buys the token back and burns it. The rest goes to the recipient.
+  </Step>
+  <Step title="Optionally name snipe-tax exempt wallets">
+    One address per line, up to 32. The launching wallet and the token's fee recipient are always exempt.
+  </Step>
+  <Step title="Optionally add a dev buy">
+    The dev buy is sent inside the launch transaction itself, so your wallet asks you to confirm once and nobody can trade before your buy. Your wallet is always exempt from the snipe tax. If the transaction fails, nothing is launched — the launch and the dev buy succeed or fail together.
+  </Step>
+  <Step title="Confirm the launch">
+    You pay the **$1 launch fee** (paid in ETH at the factory's configured price), plus your dev buy and gas, in one transaction.
+  </Step>
+</Steps>
+
+After launch, your token trades on its [bonding curve](/token-economics) immediately, and its creator fees collect in your [profile](/token-profile).
