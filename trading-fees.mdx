@@ -16,8 +16,18 @@ The snipe tax is charged on the wallet receiving the tokens; sells are never tax
 
 The creator side of fees routes one of three ways, picked at launch:
 
-1. **Fee recipient** — a single fee recipient wallet. The creator share of every trade fee plus the creator tax collects into one shared balance for that address across every token, claimable any time from the [profile](/token-profile).
-2. **Holder sharing** — pro-rata by balance × holding duration, permanent. Holders claim their dividends from their own profile.
-3. **Buyback and burn** — half the creator fee share buys the token back and burns it; in the launch form this mode is "Recipient + buyback and burn", and the rest goes to the recipient.
+1. **Fee recipient** — direct income to a single wallet. The creator share of every trade fee plus the creator tax collects into one shared balance for that address across every token, claimable any time from the [profile](/token-profile).
+2. **Holder sharing** — dividends for holders, pro-rata by balance × holding duration, permanent. Holders claim their dividends from their own profile.
+3. **Buyback and burn** — the deflation route: half the creator fee share buys the token back and burns it; in the launch form this mode is "Recipient + buyback and burn", and the rest goes to the recipient.
 
 The 30% protocol share of every trade is paid directly to the platform wallet at trade time; protocol revenue never passes through creator balances. The $1 launch fee is paid at launch.
+
+## Transparency
+
+Every fee flow settles on-chain in the open — nothing is pooled off-chain or reported by hand. For any token, anyone can verify three numbers:
+
+- **Burned** — the total bought back and sent to the burn address under buyback-and-burn mode.
+- **To the creator wallet** — the total accrued to and claimed by the fee recipient.
+- **To holders** — the total deposited to the token's dividend distributor and claimed from it.
+
+The protocol's 30% is paid to the platform wallet at trade time, visible in the same transactions.
