@@ -6,6 +6,6 @@ While a token is on its curve, selling requires a [verified identity](/dojang-id
 
 - **Sells are never taxed** — the snipe tax only ever applies to buys in the first 3 seconds of a launch.
 - Every sell pays the same 1% trade fee as a buy (0.70% creator side / 0.30% protocol) — see [Trading fees](/trading-fees).
-- Your first sell of a token asks for a one-time approval: approving the curve to spend your tokens, confirm in your wallet.
-- A sell cannot exceed what the curve's reserves can pay out; if the sell size exceeds curve reserves, the transaction reverts.
+- A sell asks for an approval in your wallet whenever the current allowance is not enough: the site approves exactly the amount you are selling, and that approval is used up by the sell — so a later sell of the same token usually asks again.
+- A sell cannot exceed what the curve's reserves can pay out; if your amount is larger, the site sells the maximum the curve can pay and the rest stays in your wallet.
 - Trades run on the bonding curve until graduation, then through the public pool. Slippage tolerance 1%.
