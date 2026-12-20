@@ -5,8 +5,9 @@ description: "Buy on the bonding curve with a verified identity. Trades run on t
 While a token is on its curve, buying requires a [verified identity](/dojang-identity) — launch, buy and sell all require it. Once the token graduates, its pool is public and open to everyone.
 
 - Trades run on the bonding curve until graduation, then through the public pool. Slippage tolerance 1%.
-- Every buy pays the 1% trade fee (0.70% creator side / 0.30% protocol) — see [Trading fees](/trading-fees).
-- A buy that brings the curve to 4.2 ETH of real ETH graduates the token; any amount above the graduation cap is refunded.
+- You buy with the token's quote asset (ETH, mUSD, mNVDA, mSPY, mMEME, or another GIWA Sepolia ERC20 — the pair is shown on the token page). mUSD, mNVDA, mSPY and mMEME are mock test tokens: they are unbacked, are not official GIWA stablecoins or stock tokens, and give no claim on USD, NVDA, SPY or any other off-chain asset.
+- Every buy pays the token's total trade fee of 1–5%, set by its creator at launch: 30% of the fee to the protocol, 70% to the creator side (split between creator, holders and buyback & burn) — see [Trading fees](/trading-fees).
+- A buy that brings the curve to its graduation amount in the quote asset (4.2 ETH of real ETH for an ETH pair) graduates the token; any amount above the graduation cap is refunded.
 
 <Warning>
   Buys in the first 3 seconds of a launch carry the **snipe tax**: at second 0 the total cost is topped up to 99%, at second 1 it adds 6.18%, at second 2 it adds 0.19%, then it is 0%. The launching wallet, the token's fee recipient and up to 32 wallets named at launch are always exempt. See [Anti-bot protection](/anti-bot-protection).

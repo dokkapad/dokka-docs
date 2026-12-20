@@ -1,17 +1,20 @@
 ---
 title: "Token economics"
-description: "Every token: 1,000,000,000 supply on a constant-product bonding curve. 71.4% sold on the curve, 20.4% seeds the graduation pool, 8.2% locked forever."
+description: "Every token: 1,000,000,000 supply on a constant-product bonding curve against a quote asset. 71.4% sold on the curve, 20.4% seeds the graduation pool, 8.2% locked forever."
 ---
-Every token launches on a constant-product bonding curve. The whole supply sits in the curve from the first second — nothing to unlock, no insider allocation. At graduation the token becomes public: trading moves to its open pool and the identity gate lifts for that token.
+Every token launches on a constant-product bonding curve against a quote asset the creator picks at launch: ETH, mUSD, mNVDA, mSPY, mMEME, or any other ERC20 token on GIWA Sepolia. The pair is fixed for the life of the token — curve, graduation and pool are all denominated in that quote asset. mUSD, mNVDA, mSPY and mMEME are mock test tokens: they are unbacked, are not official GIWA stablecoins or stock tokens, and give no claim on USD, NVDA, SPY or any other off-chain asset.
+
+The whole supply sits in the curve from the first second — nothing to unlock, no insider allocation. At graduation the token becomes public: trading moves to its open pool (still against the same quote asset) and the identity gate lifts for that token.
 
 | Parameter | Value |
 | --- | --- |
 | Supply per token | 1,000,000,000 |
-| Virtual ETH reserve | 1.68 ETH |
-| Opening price | 1.68e-9 ETH per token |
+| Quote pair | ETH, mUSD, mNVDA, mSPY, mMEME, or any GIWA Sepolia ERC20 |
+| Virtual quote reserve | Set per quote asset at launch (ETH pair: 1.68 ETH) |
+| Opening price | Denominated in the quote asset (ETH pair: 1.68e-9 ETH per token) |
 | Sold on the curve by graduation | 71.4% of supply |
-| Graduation | 4.2 ETH of real ETH collected |
-| Pool seed at graduation | 4.2 ETH + 204,081,632.65 tokens (20.4%) |
+| Graduation | Graduation amount collected in the quote asset (ETH pair: 4.2 ETH of real ETH) |
+| Pool seed at graduation | Collected quote asset (ETH pair: 4.2 ETH) + 204,081,632.65 tokens (20.4%) |
 | Remaining supply | 8.2% locked forever |
 | Pool liquidity | Locked permanently |
 

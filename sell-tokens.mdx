@@ -5,7 +5,7 @@ description: "Sells are never charged the snipe tax. While a token is on its cur
 While a token is on its curve, selling requires a [verified identity](/dojang-identity), just like buying. Once the token graduates, its pool is public and open to everyone.
 
 - **Sells are never taxed** — the snipe tax only ever applies to buys in the first 3 seconds of a launch.
-- Every sell pays the same 1% trade fee as a buy (0.70% creator side / 0.30% protocol) — see [Trading fees](/trading-fees).
+- Every sell pays the same total trade fee as a buy (1–5%, set by the creator at launch: 30% of the fee to the protocol, 70% to the creator side) — see [Trading fees](/trading-fees). You receive the token's quote asset (ETH, mUSD, mNVDA, mSPY, mMEME, or another GIWA Sepolia ERC20, depending on the pair).
 - A sell asks for an approval in your wallet whenever the current allowance is not enough: the site approves exactly the amount you are selling, and that approval is used up by the sell — so a later sell of the same token usually asks again.
 - A sell cannot exceed what the curve's reserves can pay out; if your amount is larger, the site sells the maximum the curve can pay and the rest stays in your wallet.
 - Trades run on the bonding curve until graduation, then through the public pool. Slippage tolerance 1%.

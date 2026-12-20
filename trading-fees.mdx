@@ -1,33 +1,36 @@
 ---
 title: "Trading fees"
-description: "1% of every trade — 0.70% creator side / 0.30% protocol. Launch fee $1 in ETH. Optional creator tax 0–10%. No graduation fee."
+description: "Total trade fee 1–5%, set by the creator at launch: 30% of the fee to the protocol, 70% creator side split between creator, holders and buyback & burn. Launch fee $1 in ETH. No graduation fee."
 ---
 | Fee | Amount |
 | --- | --- |
-| Launch fee | $1, paid in ETH at the factory's configured price |
-| Trade fee (curve and pool) | 1% of every trade — 0.70% creator side / 0.30% protocol |
-| Creator tax (optional) | 0–10%, chosen at launch, fixed forever, 100% to the creator side |
+| Launch fee | $1, paid in ETH at the factory's configured price — always ETH, whatever the pair |
+| Total trade fee (curve and pool) | 1–5% of every trade, set by the creator at launch |
+| Protocol share | 30% of the total trade fee |
+| Creator side | 70% of the total trade fee, split by the creator's sliders (below) |
 | Graduation fee | None |
-| Snipe tax (buys, first 3 seconds) | Second 0: total cost topped up to 99% · Second 1: +6.18% · Second 2: +0.19% · then 0% (seconds 1–2 add to the 1% trade fee) |
+| Snipe tax (buys, first 3 seconds) | Second 0: total cost topped up to 99% · Second 1: +6.18% · Second 2: +0.19% · then 0% (seconds 1–2 add to the total trade fee) |
+
+Fees are collected in the token's quote asset (ETH, mUSD, mNVDA, mSPY, mMEME, or another GIWA Sepolia ERC20, depending on the pair). Percentages of the fee are not percentages of the trade: on a 1,000-unit trade with a 5% total fee, the fee is 50 units — 15 units to the protocol (30% of the fee, i.e. 1.5% of the trade) and 35 units to the creator side (70% of the fee).
 
 The snipe tax is charged on the wallet receiving the tokens; sells are never taxed. Always exempt: the launching wallet, the token's fee recipient, and up to 32 wallets the creator names at launch.
 
 ## Where the creator side goes
 
-The creator side of fees routes one of three ways, picked at launch:
+At launch the creator splits the creator side (70% of the total fee) with three sliders that add up to 100% of it:
 
-1. **Fee recipient** — direct income to a single wallet. The creator share of every trade fee plus the creator tax collects into one shared balance for that address across every token, claimable any time from the [profile](/token-profile).
-2. **Holder sharing** — dividends for holders, pro-rata by balance × holding duration, permanent. Holders claim their dividends from their own profile.
-3. **Buyback and burn** — the deflation route: half the creator fee share buys the token back and burns it; in the launch form this mode is "Recipient + buyback and burn", and the rest goes to the recipient.
+1. **Creator** — direct income to the fee recipient wallet, claimable from the [profile](/token-profile), per quote asset.
+2. **Holders** — dividends for holders, pro-rata by balance × holding duration. Holders claim their dividends from their own profile.
+3. **Buyback & burn** — buys the token back and burns it.
 
-The 30% protocol share of every trade is paid directly to the platform wallet at trade time; protocol revenue never passes through creator balances. The $1 launch fee is paid at launch.
+Any slider can be 0% — for example 100% to holders, or 50% creator / 50% buyback & burn. The protocol's 30% of the fee is paid to the platform at trade time; protocol revenue never passes through creator balances. The $1 launch fee is paid in ETH at launch.
 
 ## Transparency
 
 Every fee flow settles on-chain in the open — nothing is pooled off-chain or reported by hand. For any token, anyone can verify three numbers:
 
-- **Burned** — the total bought back and sent to the burn address under buyback-and-burn mode.
+- **Burned** — the total bought back and sent to the burn address by the buyback & burn share.
 - **To the creator wallet** — the total accrued to and claimed by the fee recipient.
 - **To holders** — the total deposited to the token's dividend distributor and claimed from it.
 
-The protocol's 30% is paid to the platform wallet at trade time, visible in the same transactions.
+The protocol's 30% of the fee is paid to the platform at trade time, visible in the same transactions.
