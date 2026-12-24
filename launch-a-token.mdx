@@ -20,8 +20,8 @@ Launching requires a [verified identity](/dojang-identity) and ETH on GIWA Sepol
     Pick a **total trade fee of 1–5%**, charged on every buy and sell. Of that fee, **30% goes to the protocol** and **70% is the creator side**. You split the creator side with three sliders that must add up to 100% of it:
 
     - **Creator** — direct income to your fee recipient wallet (defaults to yours), claimable from your profile.
-    - **Holders** — paid out as dividends to holders, pro-rata by balance and holding time.
-    - **Buyback & burn** — buys your token back and burns it.
+    - **Holders** — paid out as dividends to holders, allocated pro-rata by balance to the holders recorded at the moment each fee lands; if no tracked holders exist at that moment, that deposit goes to the protocol.
+    - **Buyback & burn** — buys your token back and burns it, in chunks capped at 2% of the market's quote reserve per execution, so a large buyback may complete gradually (see [Trading fees](/trading-fees)).
 
     Example: on a 1,000-unit trade with a 5% total fee, the fee is 50 units — 15 to the protocol (30% of the fee) and 35 to the creator side (70% of the fee), divided by your sliders. Fees are collected in the pair's quote asset. The flows are transparent: every fee settles on-chain, so anyone can check how much was burned, how much went to the recipient wallet, and how much was shared with holders.
   </Step>

@@ -1,11 +1,20 @@
 ---
 title: "Referral system"
-description: "Invite friends with your link. When they trade, you earn 30% of the protocol share of the trade fee (on sells, calculated on the amount after the trade fee)."
+description: "Invite friends with your link. When they trade, you earn 30% of the protocol share of the trade fee (on sells, calculated on the amount after the trade fee). Both wallets must be identity-verified."
 ---
 Your link pays you **30% of the protocol share** of the trade fee whenever people you invited trade — at no extra cost to them. The protocol share is 30% of each token's total trade fee (1–5%, set by its creator), and on sells the referral is calculated on the amount after the trade fee.
 
 Find your link in your Profile, under Invite & earn, and share it anywhere. It looks like this: `dokkapad.com/r/yourname.up.id`
 
-When someone arrives through your link, you are remembered as their referrer in their browser. Once they connect a wallet, their Profile asks them to confirm you on-chain — one transaction, and the binding is permanent. Referrers are bound once, on-chain, and both sides need a verified identity.
+When someone arrives through your link, you are remembered as their referrer in their browser. Once they connect a wallet, their Profile asks them to confirm you on-chain — and the binding is permanent. **Both sides need a verified identity**: the trader and the referrer must both be identity-verified to bind, and both are checked again when each referral cut is paid. If either side's attestation lapses, referral cuts stop until it is renewed — earnings already credited stay claimable.
 
-Earnings are estimated from referred volume on DOKKA and credited in batches by the operator. Credited earnings show as Claimable in your Invite & earn panel — claim them to your wallet from there.
+## Binding on the current stack
+
+Referral bindings live in each stack's fee router, and the current stack's router starts empty. **Everyone must bind again on the current router to earn referral cuts from tokens launched on the current stack** — a binding made on an earlier stack does not carry over. Your Profile prompts you to confirm the binding; bindings already made on earlier routers keep earning from those stacks' tokens.
+
+## How earnings are credited
+
+- **Quote-pair tokens** (the current stack and earlier quote-pair stacks): your cut is credited on-chain to escrow in the token's fee router at the moment of each trade.
+- **Legacy tokens** (pre-quote-pair stacks): earnings are estimated from referred volume and credited in batches by the operator.
+
+Credited earnings show as Claimable in your Invite & earn panel — claim them to your wallet from there. Claiming does not require a currently valid attestation; only new cuts do.
