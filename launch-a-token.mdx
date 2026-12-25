@@ -6,7 +6,7 @@ Launching requires a [verified identity](/dojang-identity) and ETH on GIWA Sepol
 
 <Steps>
   <Step title="Fill in the token">
-    - **Token name** and **ticker**
+    - **Token name** (up to 48 characters) and **ticker** (1–12 characters, letters A–Z and digits 0–9 on the website)
     - **Token image** — required; it is stored on IPFS
     - **Description**, plus optional X (Twitter), Telegram and Website links
     - **Total supply** is fixed at 1,000,000,000
@@ -29,7 +29,7 @@ Launching requires a [verified identity](/dojang-identity) and ETH on GIWA Sepol
     One address per line, up to 32. The launching wallet and the token's fee recipient are always exempt.
   </Step>
   <Step title="Optionally add a dev buy">
-    The dev buy is paid in the pair's quote asset — ETH for an ETH pair, mUSD for an mUSD pair, and so on — and is sent inside the launch transaction itself, so your wallet asks you to confirm once and nobody can trade before your buy. Your wallet is always exempt from the snipe tax. If the transaction fails, nothing is launched — the launch and the dev buy succeed or fail together.
+    The dev buy is paid in the pair's quote asset — ETH for an ETH pair, mUSD for an mUSD pair, and so on — and is sent inside the launch transaction itself, so nobody can trade before your buy. Your wallet is always exempt from the snipe tax. If the transaction fails, nothing is launched — the launch and the dev buy succeed or fail together. A dev buy large enough to fill the curve graduates the token at launch; any amount above what the curve needs is refunded. Two cases ask for extra confirmations first: a dev buy in a non-ETH quote asset needs a one-time approval for the factory to spend that asset, and pairing against a token that is not registered yet needs a registration transaction first.
   </Step>
   <Step title="Confirm the launch">
     You pay the **$1 launch fee in ETH** (at the factory's configured ETH price — always ETH, whatever pair you picked), plus your dev buy in the quote asset and gas, in one transaction.
