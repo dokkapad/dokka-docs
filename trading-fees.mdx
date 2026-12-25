@@ -20,7 +20,7 @@ The snipe tax is charged on the wallet receiving the tokens; sells are never tax
 At launch the creator splits the creator side (70% of the total fee) with three sliders that add up to 100% of it:
 
 1. **Creator** — direct income to the fee recipient wallet, claimable from the [profile](/token-profile), per quote asset.
-2. **Holders** — dividends for holders. On the current stack each holder-fee deposit is allocated at the moment it lands, pro-rata by tracked balance among the holders recorded at that moment; buying in afterwards earns no share of earlier deposits. If a deposit lands when there are no tracked holders, it goes to the protocol instead of being parked for whoever buys next. Holders claim their dividends from their own profile.
+2. **Holders** — dividends for holders. On the current stack each holder-fee deposit is allocated pro-rata by time-weighted balance; a deposit that lands in the same second as the previous one is allocated by the balance held at the start of that second, so buying in the same second earns no share of it. If a deposit lands when there are no tracked holders, it goes to the protocol instead of being parked for whoever buys next. Holders claim their dividends from their own profile.
 3. **Buyback & burn** — buys the token back and burns it, in chunks (below).
 
 Any slider can be 0% — for example 100% to holders, or 50% creator / 50% buyback & burn. The protocol's 30% of the fee is paid to the platform at trade time; protocol revenue never passes through creator balances. The $1 launch fee is paid in ETH at launch.
